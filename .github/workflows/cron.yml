@@ -1,0 +1,21 @@
+name: Run bv_ded2023 Schedule
+
+on:
+  schedule:
+    # 00:00 UTC = 10:00 по Хабаровску/Биробиджану (UTC+10)
+    # 06:00 UTC = 16:00 по Хабаровску/Биробиджану (UTC+10)
+    # 1-5 означает с понедельника по пятницу
+    - cron: '0 0,6 * * 1-5'
+  
+  # Позволяет запустить задачу вручную для проверки
+  workflow_dispatch:
+
+jobs:
+  trigger-website:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call ASPX page
+        run: |
+          echo "Запуск процедуры..."
+          curl -s "http://kop.myasp.ru/cron_ded2023.aspx?key=MySecretKey2026"
+          echo "Готово!"
