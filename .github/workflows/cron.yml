@@ -17,5 +17,5 @@ jobs:
       - name: Call ASPX page
         run: |
           echo "Запуск процедуры..."
-          curl -s "http://kop.myasp.ru/cron_ded2023.aspx?key=MySecretKey2026"
+          curl -s "http://kop.myasp.ru/cron_ded2027.aspx?key=MySecretKey2026"
           echo "Готово!"
